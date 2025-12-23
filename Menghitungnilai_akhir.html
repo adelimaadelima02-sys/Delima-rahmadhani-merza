@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Hitung Nilai Akhir</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to bottom right, #1e3a8a, #1d4ed8);
+            padding: 30px;
+        }
+        .container {
+            width: 500px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        h2 {
+            text-align: center;
+            color: #1e40af;
+            margin-bottom: 20px;
+        }
+        label {
+            font-weight: bold;
+            color: #1e3a8a;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 6px 0 12px;
+            border-radius: 8px;
+            border: 1px solid #93c5fd;
+            background: #eff6ff;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #2563eb;
+            border: none;
+            color: white;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        button:hover {
+            background: #1d4ed8;
+        }
+        .hasil {
+            margin-top: 20px;
+            padding: 18px;
+            background: #dbeafe;
+            border-left: 6px solid #3b82f6;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Hitung Nilai Akhir Mahasiswa</h2>
+
+    <label>NIM:</label>
+    <input type="text" id="nim" placeholder="Masukkan NIM">
+
+    <label>Nama:</label>
+    <input type="text" id="nama" placeholder="Masukkan Nama">
+
+    <label>Nilai Tugas:</label>
+    <input type="number" id="tugas">
+
+    <label>Nilai Kehadiran:</label>
+    <input type="number" id="kehadiran">
+
+    <label>Nilai UTS:</label>
+    <input type="number" id="uts">
+
+    <label>Nilai UAS:</label>
+    <input type="number" id="uas">
+
+    <button onclick="tambahData()">Hitung & Tambahkan</button>
+
+    <div id="output"></div>
+</div>
+
+<script>
+function tambahData() {
+    let nim = document.getElementById("nim").value;
+    let nama = document.getElementById("nama").value;
+    let tugas = parseFloat(document.getElementById("tugas").value);
+    let kehadiran = parseFloat(document.getElementById("kehadiran").value);
+    let uts = parseFloat(document.getElementById("uts").value);
+    let uas = parseFloat(document.getElementById("uas").value);
+
+    let nilaiAkhir = (tugas * 0.25) + (kehadiran * 0.15) + (uts * 0.30) + (uas * 0.30);
+
+    let grade = "";
+    if (nilaiAkhir >= 85) grade = "A";
+    else if (nilaiAkhir >= 70-84) grade = "B";
+    else if (nilaiAkhir >= 55-69) grade = "C";
+    else if (nilaiAkhir >= 40-54) grade = "D";
+    else grade = "E";
+
+    let divBaru = document.createElement("div");
+    divBaru.className = "hasil";
+    divBaru.innerHTML =
+        "<b>Hasil Mahasiswa:</b><br>" +
+        "NIM: " + nim + "<br>" +
+        "Nama: " + nama + "<br>" +
+        "Nilai Akhir: <b>" + nilaiAkhir.toFixed(2) + "</b><br>" +
+        "Grade: <b>" + grade + "</b>";
+
+    document.getElementById("output").appendChild(divBaru);
+}
+</script>
+
+</body>
+</html>
